@@ -38,9 +38,12 @@ import {
 } from '../data/cartografiaData';
 import { Survey123Modal, TreeContextData } from '../components/Survey123Modal';
 import { Survey123SyncPipeline } from '../components/Survey123SyncPipeline';
+import { ArcGISMapViewer } from '../components/ArcGISMapViewer';
 import '../styles/cartografia.css';
 
 export default function Cartografia() {
+  // Modo del visor: Mapa real ArcGIS Online o Visor temático local
+  const [viewerMode, setViewerMode] = useState<'arcgis' | 'simulator'>('arcgis');
   // Estado para el cantón seleccionado
   const [selectedCantonId, setSelectedCantonId] = useState<string>('liberia-centro');
   // Modo de capa activa en el visor
@@ -319,6 +322,40 @@ export default function Cartografia() {
               <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
                 {currentCanton.distrito} • {currentCanton.region}
               </span>
+              <div style={{ display: 'flex', gap: '4px', background: '#e2e8f0', padding: '3px', borderRadius: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setViewerMode('arcgis')}
+                  style={{
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '6px 12px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: viewerMode === 'arcgis' ? '#234175' : 'transparent',
+                    color: viewerMode === 'arcgis' ? '#ffffff' : '#475569',
+                  }}
+                >
+                  Mapa ArcGIS (En Vivo)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewerMode('simulator')}
+                  style={{
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '6px 12px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    background: viewerMode === 'simulator' ? '#234175' : 'transparent',
+                    color: viewerMode === 'simulator' ? '#ffffff' : '#475569',
+                  }}
+                >
+                  Visor Temático Local
+                </button>
+              </div>
               <button
                 className="survey-launch-btn"
                 onClick={() => handleOpenSurveyModal('datos-generales', selectedTree)}
@@ -377,8 +414,12 @@ export default function Cartografia() {
         <div className="visor-layout">
           {/* Viewport del Mapa interactivo */}
           <div className="map-viewport-wrapper">
-            {/* Controles flotantes */}
-            <div className="map-controls-floating">
+            {viewerMode === 'arcgis' ? (
+              <ArcGISMapViewer height="600px" theme="light" />
+            ) : (
+              <>
+                {/* Controles flotantes */}
+                <div className="map-controls-floating">
               <button onClick={handleZoomIn} className="map-ctrl-btn" title="Acercar mapa">
                 <ZoomIn size={18} />
               </button>
@@ -740,6 +781,8 @@ export default function Cartografia() {
                 <span style={{ marginLeft: '14px', color: '#47c73b' }}>Zoom: {Math.round(zoomLevel * 100)}%</span>
               </div>
             </div>
+              </>
+            )}
           </div>
 
           {/* Panel Lateral de Inspección y Estadísticas */}

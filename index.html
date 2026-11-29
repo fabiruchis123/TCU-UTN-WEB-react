@@ -8,7 +8,10 @@
     <meta name="theme-color" content="#012969" />
 
     <!-- Seguridad Web CSP Fallback -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://lookerstudio.google.com; connect-src 'self' https:;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.arcgis.com https://*.arcgis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://js.arcgis.com https://*.arcgis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://js.arcgis.com https://*.arcgis.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://lookerstudio.google.com https://utna.maps.arcgis.com https://*.arcgis.com https://*.arcgisonline.com; connect-src 'self' https:; worker-src 'self' blob:;" />
+
+    <!-- ArcGIS Maps SDK for JavaScript 5.2 Embeddable Components -->
+    <script type="module" src="https://js.arcgis.com/5.2/embeddable-components/"></script>
 
     <title>TCU-102A | Gestión Integral del Árbol Urbano - UTN</title>
     <meta name="description" content="Plataforma de Gestión Integral del Árbol Urbano TCU-102A - Universidad Técnica Nacional (Sede Guanacaste). Monitoreo geoespacial SIGARU, taxonomía, censo y logística de arbolado." />

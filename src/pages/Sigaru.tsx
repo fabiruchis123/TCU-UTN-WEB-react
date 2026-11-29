@@ -47,6 +47,7 @@ import {
 } from '../data/sigaruData';
 import { Survey123Modal, TreeContextData } from '../components/Survey123Modal';
 import { Survey123SyncPipeline } from '../components/Survey123SyncPipeline';
+import { ArcGISMapViewer } from '../components/ArcGISMapViewer';
 import '../styles/sigaru.css';
 
 export const Sigaru: React.FC = () => {
@@ -59,6 +60,7 @@ export const Sigaru: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Map Controls State
+  const [viewerMode, setViewerMode] = useState<'arcgis' | 'simulator'>('arcgis');
   const [mapBaseTheme, setMapBaseTheme] = useState<'dark-carto' | 'satellite' | 'streets'>('dark-carto');
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [activeLayers, setActiveLayers] = useState<{ [key: string]: boolean }>({
@@ -477,32 +479,53 @@ export const Sigaru: React.FC = () => {
             <div className="gis-controls-toolbar">
               <div style={{ display: 'flex', gap: '4px', background: '#1e293b', padding: '3px', borderRadius: '8px' }}>
                 <button
-                  className={`gis-tool-btn ${mapBaseTheme === 'dark-carto' ? 'active' : ''}`}
-                  onClick={() => setMapBaseTheme('dark-carto')}
-                  title="Mapa Base Cartográfico Oscuro"
+                  className={`gis-tool-btn ${viewerMode === 'arcgis' ? 'active' : ''}`}
+                  onClick={() => setViewerMode('arcgis')}
+                  title="Mapa Oficial ArcGIS Online UTN"
                 >
-                  Cartográfico
+                  Mapa ArcGIS (En Vivo)
                 </button>
                 <button
-                  className={`gis-tool-btn ${mapBaseTheme === 'satellite' ? 'active' : ''}`}
-                  onClick={() => setMapBaseTheme('satellite')}
-                  title="Imagen Aérea / Satelital"
+                  className={`gis-tool-btn ${viewerMode === 'simulator' ? 'active' : ''}`}
+                  onClick={() => setViewerMode('simulator')}
+                  title="Visor Simulado de Capas y Muestreo Piloto"
                 >
-                  Satelital
-                </button>
-                <button
-                  className={`gis-tool-btn ${mapBaseTheme === 'streets' ? 'active' : ''}`}
-                  onClick={() => setMapBaseTheme('streets')}
-                  title="Red Vial y Manzanas Urbanas"
-                >
-                  Calles
+                  Simulador Local
                 </button>
               </div>
 
-              <button className="gis-tool-btn" onClick={handleResetZoom} title="Centrar Mapa en Guanacaste">
-                <RefreshCw size={15} />
-                <span>Restablecer</span>
-              </button>
+              {viewerMode === 'simulator' && (
+                <>
+                  <div style={{ display: 'flex', gap: '4px', background: '#1e293b', padding: '3px', borderRadius: '8px' }}>
+                    <button
+                      className={`gis-tool-btn ${mapBaseTheme === 'dark-carto' ? 'active' : ''}`}
+                      onClick={() => setMapBaseTheme('dark-carto')}
+                      title="Mapa Base Cartográfico Oscuro"
+                    >
+                      Cartográfico
+                    </button>
+                    <button
+                      className={`gis-tool-btn ${mapBaseTheme === 'satellite' ? 'active' : ''}`}
+                      onClick={() => setMapBaseTheme('satellite')}
+                      title="Imagen Aérea / Satelital"
+                    >
+                      Satelital
+                    </button>
+                    <button
+                      className={`gis-tool-btn ${mapBaseTheme === 'streets' ? 'active' : ''}`}
+                      onClick={() => setMapBaseTheme('streets')}
+                      title="Red Vial y Manzanas Urbanas"
+                    >
+                      Calles
+                    </button>
+                  </div>
+
+                  <button className="gis-tool-btn" onClick={handleResetZoom} title="Centrar Mapa en Guanacaste">
+                    <RefreshCw size={15} />
+                    <span>Restablecer</span>
+                  </button>
+                </>
+              )}
 
               <button
                 className="gis-survey-btn"
@@ -524,59 +547,65 @@ export const Sigaru: React.FC = () => {
             </div>
           </div>
 
-          {/* Viewer Filter Strip */}
-          <div className="gis-filters-strip">
-            <div className="gis-filters-group">
-              <div className="gis-filter-label">
-                <Filter size={15} />
-                <span>Cantón:</span>
+          {/* Viewer Filter Strip (Simulator Mode) */}
+          {viewerMode === 'simulator' && (
+            <div className="gis-filters-strip">
+              <div className="gis-filters-group">
+                <div className="gis-filter-label">
+                  <Filter size={15} />
+                  <span>Cantón:</span>
+                </div>
+                <select
+                  className="gis-select"
+                  value={selectedCanton}
+                  onChange={e => setSelectedCanton(e.target.value)}
+                >
+                  <option value="Todos">Todos los Cantones (Guanacaste)</option>
+                  <option value="Liberia">Liberia (Cabecera Provincial)</option>
+                  <option value="Cañas">Cañas (Sede Central UTN)</option>
+                  <option value="Bagaces">Bagaces</option>
+                  <option value="Santa Cruz">Santa Cruz</option>
+                  <option value="Nicoya">Nicoya</option>
+                </select>
               </div>
-              <select
-                className="gis-select"
-                value={selectedCanton}
-                onChange={e => setSelectedCanton(e.target.value)}
-              >
-                <option value="Todos">Todos los Cantones (Guanacaste)</option>
-                <option value="Liberia">Liberia (Cabecera Provincial)</option>
-                <option value="Cañas">Cañas (Sede Central UTN)</option>
-                <option value="Bagaces">Bagaces</option>
-                <option value="Santa Cruz">Santa Cruz</option>
-                <option value="Nicoya">Nicoya</option>
-              </select>
-            </div>
 
-            <div className="gis-filters-group">
-              <div className="gis-filter-label">
-                <Activity size={15} />
-                <span>Estado Fitosanitario:</span>
+              <div className="gis-filters-group">
+                <div className="gis-filter-label">
+                  <Activity size={15} />
+                  <span>Estado Fitosanitario:</span>
+                </div>
+                <select
+                  className="gis-select"
+                  value={selectedEstado}
+                  onChange={e => setSelectedEstado(e.target.value)}
+                >
+                  <option value="Todos">Todos los Estados (Verde, Amarillo, Rojo)</option>
+                  <option value="Bueno">Bueno / Sano (Vigoroso)</option>
+                  <option value="Regular">Regular / Mantenimiento Programado</option>
+                  <option value="Crítico">Crítico / Riesgo Inminente</option>
+                </select>
               </div>
-              <select
-                className="gis-select"
-                value={selectedEstado}
-                onChange={e => setSelectedEstado(e.target.value)}
-              >
-                <option value="Todos">Todos los Estados (Verde, Amarillo, Rojo)</option>
-                <option value="Bueno">Bueno / Sano (Vigoroso)</option>
-                <option value="Regular">Regular / Mantenimiento Programado</option>
-                <option value="Crítico">Crítico / Riesgo Inminente</option>
-              </select>
-            </div>
 
-            <div className="gis-search-input-wrap">
-              <Search className="gis-search-icon" size={16} />
-              <input
-                type="text"
-                placeholder="Buscar especie, código o calle..."
-                value={searchQuery}
-                onChange={e => setSearchQuery(sanitizeText(e.target.value, 80))}
-              />
+              <div className="gis-search-input-wrap">
+                <Search className="gis-search-icon" size={16} />
+                <input
+                  type="text"
+                  placeholder="Buscar especie, código o calle..."
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(sanitizeText(e.target.value, 80))}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Viewer Workspace */}
-          <div className="gis-workspace" style={{ height: isFullscreenMap ? '780px' : '560px' }}>
-            {/* Layers Toggle Drawer Panel */}
-            <div className="gis-layers-panel">
+          <div className="gis-workspace" style={{ height: isFullscreenMap ? '780px' : '600px' }}>
+            {viewerMode === 'arcgis' ? (
+              <ArcGISMapViewer height="100%" theme="light" />
+            ) : (
+              <>
+                {/* Layers Toggle Drawer Panel */}
+                <div className="gis-layers-panel">
               <div className="gis-layers-panel-header">
                 <h4>
                   <Layers size={16} color="#47c73b" />
@@ -1273,6 +1302,8 @@ export const Sigaru: React.FC = () => {
                   </div>
                 </div>
               </div>
+            )}
+              </>
             )}
           </div>
         </div>

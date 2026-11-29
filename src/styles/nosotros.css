@@ -1,4 +1,4 @@
-* {
+﻿* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -44,11 +44,11 @@
 }
 
 .background-card-1 {
-  background-image: url("/images/fondo-card-1.png");
+  background-image: url("/images/fondo-card-1.webp");
 }
 
 .background-card-2 {
-  background-image: url("/images/fondo-card-2.png");
+  background-image: url("/images/fondo-card-2.webp");
 }
 
 .container-card .card {

@@ -1,4 +1,4 @@
-export interface TreePoint {
+﻿export interface TreePoint {
   id: string;
   nombreComun: string;
   nombreCientifico: string;
@@ -161,7 +161,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 185,
       retencionAguaLitrosAno: 4200
     },
-    imagen: '/images/arb1.jpeg'
+    imagen: '/images/arb1.webp'
   },
   {
     id: 'CR-GUA-LIB-002',
@@ -187,7 +187,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 42,
       retencionAguaLitrosAno: 890
     },
-    imagen: '/images/arb2.jpeg'
+    imagen: '/images/arb2.webp'
   },
   {
     id: 'CR-GUA-LIB-003',
@@ -213,7 +213,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 58,
       retencionAguaLitrosAno: 1100
     },
-    imagen: '/images/arb3.jpeg'
+    imagen: '/images/arb3.webp'
   },
   {
     id: 'CR-GUA-CAN-001',
@@ -239,7 +239,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 160,
       retencionAguaLitrosAno: 3600
     },
-    imagen: '/images/Imagen1.jpg'
+    imagen: '/images/Imagen1.webp'
   },
   {
     id: 'CR-GUA-CAN-002',
@@ -265,7 +265,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 64,
       retencionAguaLitrosAno: 1250
     },
-    imagen: '/images/imagen4.jpg'
+    imagen: '/images/imagen4.webp'
   },
   {
     id: 'CR-GUA-CAN-003',
@@ -291,7 +291,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 38,
       retencionAguaLitrosAno: 720
     },
-    imagen: '/images/Imagen3.jpg'
+    imagen: '/images/Imagen3.webp'
   },
   {
     id: 'CR-GUA-BAG-001',
@@ -317,7 +317,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 29,
       retencionAguaLitrosAno: 450
     },
-    imagen: '/images/imagen5.jpg'
+    imagen: '/images/imagen5.webp'
   },
   {
     id: 'CR-GUA-BAG-002',
@@ -343,7 +343,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 75,
       retencionAguaLitrosAno: 1300
     },
-    imagen: '/images/imagen6.jpg'
+    imagen: '/images/imagen6.webp'
   },
   {
     id: 'CR-GUA-BAG-003',
@@ -369,7 +369,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 140,
       retencionAguaLitrosAno: 3100
     },
-    imagen: '/images/imagen7.jpg'
+    imagen: '/images/imagen7.webp'
   },
   {
     id: 'CR-GUA-STC-001',
@@ -395,7 +395,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 18,
       retencionAguaLitrosAno: 380
     },
-    imagen: '/images/imagen8.JPG'
+    imagen: '/images/imagen8.webp'
   },
   {
     id: 'CR-GUA-STC-002',
@@ -421,7 +421,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 82,
       retencionAguaLitrosAno: 1450
     },
-    imagen: '/images/imagen10.jpg'
+    imagen: '/images/imagen10.webp'
   },
   {
     id: 'CR-GUA-STC-003',
@@ -447,7 +447,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 98,
       retencionAguaLitrosAno: 1900
     },
-    imagen: '/images/arb3.jpeg'
+    imagen: '/images/arb3.webp'
   },
   {
     id: 'CR-GUA-NIC-001',
@@ -473,7 +473,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 60,
       retencionAguaLitrosAno: 1650
     },
-    imagen: '/images/Imagen2.jpg'
+    imagen: '/images/Imagen2.webp'
   },
   {
     id: 'CR-GUA-NIC-002',
@@ -499,7 +499,7 @@ export const ARBOLES_SIGARU: TreePoint[] = [
       capturaCarbonoKgAno: 52,
       retencionAguaLitrosAno: 980
     },
-    imagen: '/images/arb2.jpeg'
+    imagen: '/images/arb2.webp'
   }
 ];
 
@@ -507,7 +507,7 @@ export const TECH_STEPS: TechStep[] = [
   {
     fase: 1,
     titulo: 'Levantamiento en Campo y GNSS Diferencial',
-    herramientas: ['Survey123 for ArcGIS', 'KoboToolbox', 'Receptores GNSS Bluetooth Submétricos'],
+    herramientas: ['ArcGIS Survey123', 'ArcGIS Online', 'Receptores GNSS Bluetooth Submétricos'],
     descripcion: 'Las personas estudiantes del TCU-102A recorren avenidas, parques y aceras equipadas con tablets y receptores GNSS para geoposicionar cada árbol con precisión milimétrica.',
     detalles: [
       'Registro de coordenadas exactas latitud/longitud en formato WGS84 y CR05.',

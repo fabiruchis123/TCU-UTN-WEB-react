@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import LeafEffect from '../components/LeafEffect';
 import { sanitizeText, sanitizeEmail, isValidEmail } from '../utils/security';
 
@@ -18,7 +18,7 @@ const contactCards = [
     external: false,
   },
   {
-    image: '/images/whatsapp.png',
+    image: '/images/whatsapp.webp',
     title: 'Teléfono',
     text: 'Puedes comunicarte directamente con el personal encargado del TCU mediante este número.',
     url: 'https://wa.link/arbo1j',

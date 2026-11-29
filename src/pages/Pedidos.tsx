@@ -1,4 +1,4 @@
-// src/pages/Pedidos.tsx
+﻿// src/pages/Pedidos.tsx
 // Módulo de Gestión de Solicitudes y Logística Comunitaria - TCU-102A UTN Guanacaste
 
 import React, { useState, useEffect } from 'react';
@@ -1514,7 +1514,7 @@ export const Pedidos: React.FC = () => {
                         alt={eq.nombre}
                         style={{ width: '48px', height: '48px', objectFit: 'contain' }}
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/images/chaleco.png';
+                          (e.target as HTMLImageElement).src = '/images/chaleco.webp';
                         }}
                       />
                     ) : (

@@ -1,75 +1,39 @@
-import React, { useEffect, useState } from 'react';
-
-interface LeafItem {
-  id: number;
-  left: number;
-  duration: number;
-  size: number;
-}
+import React from 'react';
 
 interface LeafEffectProps {
   isConstruction?: boolean;
 }
 
+const STATIC_LEAVES = [
+  { id: 1, left: 6, duration: 16, delay: 0, size: 16 },
+  { id: 2, left: 19, duration: 21, delay: -6, size: 14 },
+  { id: 3, left: 34, duration: 18, delay: -11, size: 18 },
+  { id: 4, left: 52, duration: 24, delay: -4, size: 15 },
+  { id: 5, left: 68, duration: 19, delay: -9, size: 17 },
+  { id: 6, left: 82, duration: 22, delay: -14, size: 14 },
+  { id: 7, left: 91, duration: 17, delay: -3, size: 16 },
+];
+
 export const LeafEffect: React.FC<LeafEffectProps> = ({ isConstruction = false }) => {
-  const [leaves, setLeaves] = useState<LeafItem[]>([]);
-
-  useEffect(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const maxLeaves = isMobile ? 9 : 13;
-    const spawnRate = isMobile ? 3000 : 1200;
-
-    let idCounter = 0;
-
-    const createLeaf = () => {
-      const duration = isMobile ? Math.random() * 25 + 15 : Math.random() * 20 + 10;
-      const size = isMobile ? Math.random() * 10 + 12 : Math.random() * 14 + 14;
-      const left = Math.random() * 95; // % width
-
-      const newLeaf: LeafItem = {
-        id: ++idCounter,
-        left,
-        duration,
-        size,
-      };
-
-      setLeaves((prev) => {
-        const next = [...prev, newLeaf];
-        if (next.length > maxLeaves) {
-          return next.slice(next.length - maxLeaves);
-        }
-        return next;
-      });
-
-      setTimeout(() => {
-        setLeaves((prev) => prev.filter((item) => item.id !== newLeaf.id));
-      }, duration * 1000);
-    };
-
-    // Initial leaves
-    for (let i = 0; i < Math.floor(maxLeaves / 2); i++) {
-      createLeaf();
-    }
-
-    const interval = setInterval(createLeaf, spawnRate);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div id="leaf-container" aria-hidden="true" style={{ overflow: 'hidden' }}>
-      {leaves.map((leaf) => (
+    <div id="leaf-container" aria-hidden="true" style={{ overflow: 'hidden', pointerEvents: 'none' }}>
+      {STATIC_LEAVES.map((leaf) => (
         <img
           key={leaf.id}
           src="/images/hoja.svg"
           alt=""
           className="leaf"
+          loading="lazy"
+          decoding="async"
           style={{
             left: `${leaf.left}%`,
             top: 0,
             width: `${leaf.size}px`,
             height: `${leaf.size}px`,
             animationDuration: `${leaf.duration}s`,
+            animationDelay: `${leaf.delay}s`,
             animationName: isConstruction ? 'fall-construccion' : 'fall',
+            willChange: 'transform',
           }}
         />
       ))}

@@ -1,0 +1,836 @@
+/* ==========================================================================
+   TCU-102A UTN GUANACASTE — 360° REDESIGN SYSTEM ("BOSQUE SECO & UTN")
+   Optimizado para 60fps: sin background-attachment: fixed, tipografía editorial
+   y animaciones GPU-composited.
+   ========================================================================== */
+
+:root {
+  --tcu-ink: #0b251c;
+  --tcu-ink-soft: #1e3f32;
+  --tcu-navy: #0b2d63;
+  --tcu-emerald: #15803d;
+  --tcu-leaf: #47c73b;
+  --tcu-gold: #eab308;
+  --tcu-gold-hover: #ca8a04;
+  --tcu-ground: #f7f6f1;
+  --tcu-surface: #ffffff;
+  --tcu-border: rgba(11, 37, 28, 0.1);
+  --tcu-muted: #4b5e55;
+  --navbar-height: 76px;
+}
+
+/* Reset de fuentes y fondo pesado heredado */
+body {
+  background-image: none !important;
+  background-attachment: scroll !important;
+  background-color: var(--tcu-ground) !important;
+  color: var(--tcu-ink) !important;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+h1, h2, h3, h4, .tcu-section-title, .tcu-hero-copy h1 {
+  font-family: 'Bricolage Grotesque', 'Public Sans', sans-serif !important;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: rgba(71, 199, 59, 0.28);
+  color: var(--tcu-ink);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #eceae1;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e5947;
+  border-radius: 999px;
+  border: 2px solid #eceae1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tcu-ink);
+}
+
+/* Loader de rutas lazy */
+.route-loader-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(11, 37, 28, 0.14);
+  border-top-color: var(--tcu-emerald);
+  animation: tcu-spin 0.75s linear infinite;
+}
+
+@keyframes tcu-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   NAVBAR INSTITUCIONAL REFINADO
+   ========================================================================== */
+header {
+  background: rgba(11, 37, 28, 0.94) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: var(--navbar-height) !important;
+}
+
+header nav {
+  max-width: 1320px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 1.5rem;
+}
+
+.tcu-nav-visor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--tcu-leaf);
+  color: #072116 !important;
+  font-weight: 700 !important;
+  padding: 8px 16px !important;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tcu-nav-visor-pill:hover {
+  background: #62dc57;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   HOME: HERO SHOWCASE
+   ========================================================================== */
+.tcu-home-root {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.tcu-hero {
+  position: relative;
+  min-height: clamp(540px, 78vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #081c15;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.tcu-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.tcu-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.9s ease, transform 6.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.tcu-hero-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tcu-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 21, 0.32) 0%,
+    rgba(8, 28, 21, 0.58) 45%,
+    rgba(8, 28, 21, 0.92) 100%
+  );
+}
+
+.tcu-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.tcu-hero-copy {
+  max-width: 720px;
+}
+
+.tcu-hero-org {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a7f3d0;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.tcu-hero-copy h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.tcu-hero-subtitle {
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.tcu-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.tcu-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tcu-gold);
+  color: #0b1912 !important;
+  font-weight: 700;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tcu-btn-primary:hover {
+  background: #facc15;
+  transform: translateY(-2px);
+}
+
+.tcu-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 13px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tcu-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.tcu-btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tcu-ink);
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tcu-btn-secondary-dark:hover {
+  background: var(--tcu-ink-soft);
+  transform: translateY(-2px);
+}
+
+.tcu-hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tcu-hero-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.tcu-hero-dot {
+  width: 28px;
+  height: 5px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.tcu-hero-dot.is-active {
+  width: 44px;
+  background: var(--tcu-leaf);
+}
+
+.tcu-hero-arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.tcu-hero-arrows button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 28, 21, 0.55);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tcu-hero-arrows button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tcu-hero-strip {
+  position: relative;
+  z-index: 2;
+  background: rgba(7, 23, 17, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tcu-hero-strip-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tcu-hero-strip-inner strong {
+  color: var(--tcu-leaf);
+}
+
+/* ==========================================================================
+   SCROLLS INFINITOS DE ÁRBOLES TRADICIONALES Y CAMPO (GPU 60fps)
+   ========================================================================== */
+.tcu-marquee-section {
+  padding: 4rem 0 3.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--tcu-border);
+}
+
+.tcu-marquee-header {
+  max-width: 1320px;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.tcu-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ecf7ee;
+  color: var(--tcu-emerald) !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 1px solid rgba(21, 128, 61, 0.2);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tcu-pill-link:hover {
+  background: #dcfce7;
+  transform: translateY(-1px);
+}
+
+.tcu-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.tcu-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  will-change: transform;
+  padding: 0.5rem 0;
+}
+
+.tcu-marquee-track--forward {
+  animation: tcu-scroll-left 42s linear infinite;
+}
+
+.tcu-marquee-track--reverse {
+  animation: tcu-scroll-right 48s linear infinite;
+}
+
+.tcu-marquee-viewport:hover .tcu-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes tcu-scroll-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes tcu-scroll-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.tcu-tree-card {
+  width: 310px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--tcu-ground);
+  border: 1px solid var(--tcu-border);
+  text-decoration: none;
+  color: var(--tcu-ink) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tcu-tree-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(11, 37, 28, 0.1);
+}
+
+.tcu-tree-card-media {
+  height: 205px;
+  overflow: hidden;
+  background: #dbe5de;
+}
+
+.tcu-tree-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tcu-tree-card-body {
+  padding: 1rem 1.15rem 1.2rem;
+}
+
+.tcu-tree-card-body h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+  color: var(--tcu-ink);
+}
+
+.tcu-tree-scientific {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--tcu-emerald);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.tcu-tree-role {
+  font-size: 0.86rem;
+  color: var(--tcu-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tcu-marquee-subbar {
+  max-width: 1320px;
+  margin: 2.25rem auto 0.75rem;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tcu-muted);
+}
+
+.tcu-field-frame {
+  width: 260px;
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b251c;
+  position: relative;
+}
+
+.tcu-field-frame img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.92;
+}
+
+.tcu-field-frame figcaption {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   SECCIONES EDITORIALES DE CONTENIDO
+   ========================================================================== */
+.tcu-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tcu-section {
+  padding: 4.5rem 0;
+}
+
+.tcu-section-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--tcu-ink);
+  margin-bottom: 0.75rem;
+}
+
+.tcu-section-lead {
+  font-size: 1.05rem;
+  color: var(--tcu-muted);
+  max-width: 66ch;
+  line-height: 1.6;
+}
+
+.tcu-section-head {
+  margin-bottom: 2.25rem;
+}
+
+.tcu-purpose-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.tcu-purpose-copy p {
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: #243b31;
+  margin-bottom: 1.15rem;
+}
+
+.tcu-purpose-media img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(11, 37, 28, 0.14);
+  display: block;
+}
+
+/* Banda Oscura: Nuestra Meta */
+.tcu-meta-band {
+  background: var(--tcu-ink);
+  color: #ffffff;
+  padding: 4.5rem 0;
+}
+
+.tcu-meta-inner {
+  max-width: 920px;
+}
+
+.tcu-meta-inner h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--tcu-leaf);
+  margin-bottom: 1.25rem;
+}
+
+.tcu-meta-inner p {
+  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* Módulos del Ecosistema (lista limpia con separadores) */
+.tcu-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.tcu-module-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--tcu-surface);
+  border: 1px solid var(--tcu-border);
+  text-decoration: none;
+  color: var(--tcu-ink) !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tcu-module-link:hover {
+  border-color: var(--tcu-emerald);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 37, 28, 0.08);
+}
+
+.tcu-module-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #ecf7ee;
+  color: var(--tcu-emerald);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tcu-module-body h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.tcu-module-body p {
+  font-size: 0.9rem;
+  color: var(--tcu-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tcu-module-arrow {
+  margin-left: auto;
+  color: var(--tcu-muted);
+  flex-shrink: 0;
+}
+
+.tcu-arcgis-strip {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--tcu-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tcu-arcgis-strip-info h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.tcu-arcgis-strip-info p {
+  margin: 0;
+  color: var(--tcu-muted);
+  font-size: 0.94rem;
+}
+
+.tcu-arcgis-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Acordeón Estudiantil */
+.tcu-activities-section {
+  background: #ffffff;
+  border-top: 1px solid var(--tcu-border);
+  border-bottom: 1px solid var(--tcu-border);
+}
+
+.tcu-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 960px;
+}
+
+.tcu-accordion-item {
+  border: 1px solid var(--tcu-border);
+  border-radius: 12px;
+  background: var(--tcu-ground);
+  overflow: hidden;
+}
+
+.tcu-accordion-item.is-open {
+  border-color: rgba(21, 128, 61, 0.35);
+  background: #ffffff;
+}
+
+.tcu-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--tcu-ink);
+  cursor: pointer;
+}
+
+.tcu-accordion-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tcu-accordion-icon {
+  color: var(--tcu-emerald);
+  flex-shrink: 0;
+}
+
+.tcu-accordion-chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tcu-accordion-item.is-open .tcu-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.tcu-accordion-panel {
+  padding: 0 1.35rem 1.25rem 3.25rem;
+}
+
+.tcu-accordion-panel ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: #2c4338;
+  line-height: 1.55;
+}
+
+/* Colaboradores & CTAs */
+.tcu-logo-marquee {
+  overflow: hidden;
+  margin: 2rem 0 3rem;
+  padding: 1.25rem 0;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--tcu-border);
+}
+
+.tcu-logo-track {
+  display: flex;
+  width: max-content;
+  animation: tcu-scroll-left 28s linear infinite;
+  will-change: transform;
+}
+
+.tcu-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding-right: 4rem;
+}
+
+.tcu-logo-group img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(15%);
+  transition: filter 0.2s ease;
+}
+
+.tcu-logo-group img:hover {
+  filter: grayscale(0%);
+}
+
+.tcu-cta-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.tcu-cta-box {
+  background: #ffffff;
+  border: 1px solid var(--tcu-border);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.tcu-cta-box--highlight {
+  background: #ecf7ee;
+  border-color: rgba(21, 128, 61, 0.24);
+}
+
+.tcu-cta-box h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.tcu-cta-box p {
+  margin: 0;
+  color: var(--tcu-muted);
+  line-height: 1.55;
+}
+
+/* Accesibilidad: respetar prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .tcu-marquee-track,
+  .tcu-logo-track,
+  .leaf {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .tcu-purpose-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .tcu-accordion-panel {
+    padding-left: 1.35rem;
+  }
+}

@@ -184,6 +184,15 @@ export const Navbar: React.FC = () => {
               Contacto
             </Link>
           </li>
+          <li>
+            <Link
+              to="/sigaru"
+              onClick={handleLinkClick}
+              className="tcu-nav-visor-pill"
+            >
+              Visor SIGARU
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

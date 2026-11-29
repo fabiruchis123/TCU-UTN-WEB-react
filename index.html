@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#012969" />
+    <meta name="theme-color" content="#0b251c" />
 
     <!-- Seguridad Web CSP Fallback -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.arcgis.com https://*.arcgis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://js.arcgis.com https://*.arcgis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://js.arcgis.com https://*.arcgis.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://lookerstudio.google.com https://utna.maps.arcgis.com https://*.arcgis.com https://*.arcgisonline.com; connect-src 'self' https:; worker-src 'self' blob:;" />
 
     <!-- ArcGIS Maps SDK for JavaScript 5.2 Embeddable Components -->
     <script type="module" src="https://js.arcgis.com/5.2/embeddable-components/"></script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://lookerstudio.google.com https://*.arcgis.com https://arcg.is; connect-src 'self' https:;" />
 
     <title>TCU-102A | Gestión Integral del Árbol Urbano - UTN</title>
     <meta name="description" content="Plataforma de Gestión Integral del Árbol Urbano TCU-102A - Universidad Técnica Nacional (Sede Guanacaste). Monitoreo geoespacial SIGARU, taxonomía, censo y logística de arbolado." />
@@ -22,24 +22,24 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="TCU-102A | Gestión Integral del Árbol Urbano - UTN" />
     <meta property="og:description" content="Plataforma de Gestión Integral del Árbol Urbano TCU-102A - Universidad Técnica Nacional (Sede Guanacaste). SIGARU, logística de solicitudes y arbolado comunitario." />
-    <meta property="og:image" content="/images/grupal.png" />
+    <meta property="og:image" content="/images/grupal.webp" />
     <meta property="og:locale" content="es_CR" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TCU-102A | Gestión Integral del Árbol Urbano - UTN" />
     <meta name="twitter:description" content="Plataforma de Gestión Integral del Árbol Urbano TCU-102A - Universidad Técnica Nacional (Sede Guanacaste)." />
-    <meta name="twitter:image" content="/images/grupal.png" />
+    <meta name="twitter:image" content="/images/grupal.webp" />
 
     <link rel="icon" type="image/x-icon" href="/images/arbol-icono.ico" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Bricolage Grotesque (Display) + Public Sans (UI/Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- FontAwesome for original icons if used -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- FontAwesome non-blocking -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
   </head>
   <body>
     <div id="root"></div>

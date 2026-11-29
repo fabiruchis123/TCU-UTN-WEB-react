@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   MapPin,
@@ -70,10 +70,8 @@ export const Sigaru: React.FC = () => {
     sombra: false,
     alertas: true
   });
-  const [cursorCoords, setCursorCoords] = useState<{ lat: string; lng: string }>({
-    lat: '10.5124° N',
-    lng: '-85.3412° W'
-  });
+  const coordsSpanRef = useRef<HTMLSpanElement | null>(null);
+  const rafRef = useRef<number | null>(null);
   const [isFullscreenMap, setIsFullscreenMap] = useState<boolean>(false);
 
   // Selected Tree Inspector
@@ -136,17 +134,24 @@ export const Sigaru: React.FC = () => {
     });
   }, [selectedCanton, selectedEstado, searchQuery]);
 
-  // Handle map cursor coordinate display
-  const handleMapMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width;
-    const yPct = (e.clientY - rect.top) / rect.height;
-
-    // Simulate Guanacaste Bounding Box Coordinates (Lat ~10.0 to 10.9 N, Lng -85.7 to -84.9 W)
-    const lat = (10.85 - yPct * 0.8).toFixed(4);
-    const lng = (-85.75 + xPct * 0.8).toFixed(4);
-    setCursorCoords({ lat: `${lat}° N`, lng: `${lng}° W` });
-  };
+  // Handle map cursor coordinate display without triggering full-component re-renders
+  const handleMapMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    const target = e.currentTarget;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (!coordsSpanRef.current) return;
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const xPct = (clientX - rect.left) / rect.width;
+      const yPct = (clientY - rect.top) / rect.height;
+      const lat = (10.85 - yPct * 0.8).toFixed(4);
+      const lng = (-85.75 + xPct * 0.8).toFixed(4);
+      coordsSpanRef.current.textContent = `${lat}° N | ${lng}° W`;
+    });
+  }, []);
 
   // Copy coordinates to clipboard
   const handleCopyCoords = (lat: number, lng: number) => {
@@ -992,7 +997,7 @@ export const Sigaru: React.FC = () => {
 
               {/* Coordinates HUD */}
               <div className="gis-coordinates-hud">
-                <span>WGS84: {cursorCoords.lat} | {cursorCoords.lng} · Zoom: {Math.round(zoomLevel * 100)}%</span>
+                <span>WGS84: <span ref={coordsSpanRef}>10.5124° N | -85.3412° W</span> · Zoom: {Math.round(zoomLevel * 100)}%</span>
               </div>
 
               {/* Map Legend */}
@@ -1498,7 +1503,7 @@ export const Sigaru: React.FC = () => {
                 Capacitación y Estándares Técnicos Complementarios
               </h4>
               <p style={{ margin: 0, color: '#64748b', fontSize: '0.88rem' }}>
-                Aprende a conectar Kobotoolbox con QGIS y consulta el marco legal costarricense (Ley Forestal 7575 y norma ANSI A300).
+                Sincroniza formularios ArcGIS Survey123 con ArcGIS Online y QGIS, y consulta el marco legal costarricense (Ley Forestal 7575 y norma ANSI A300).
               </p>
             </div>
 

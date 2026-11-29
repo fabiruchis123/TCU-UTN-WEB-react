@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import LeafEffect from '../components/LeafEffect';
 
 const teamPhotos = [
-  { src: '/images/grupal.png', alt: 'Foto grupal del equipo TCU' },
-  { src: '/images/nosotros1.jpg', alt: 'Actividades de campo TCU' },
-  { src: '/images/nosotros2.jpg', alt: 'Trabajo con la comunidad' },
-  { src: '/images/nosotros3.jpg', alt: 'Censo del árbol urbano' },
-  { src: '/images/nosotros4.jpeg', alt: 'Capacitación del equipo' },
+  { src: '/images/grupal.webp', alt: 'Foto grupal del equipo TCU' },
+  { src: '/images/nosotros1.webp', alt: 'Actividades de campo TCU' },
+  { src: '/images/nosotros2.webp', alt: 'Trabajo con la comunidad' },
+  { src: '/images/nosotros3.webp', alt: 'Censo del árbol urbano' },
+  { src: '/images/nosotros4.webp', alt: 'Capacitación del equipo' },
 ];
 
 export const Nosotros: React.FC = () => {
@@ -138,7 +138,7 @@ export const Nosotros: React.FC = () => {
                   </div>
                 </div>
                 <div className="image-section-card">
-                  <img src="/images/Imagen2.jpg" alt="Árbol urbano" />
+                  <img src="/images/Imagen2.webp" alt="Árbol urbano" />
                 </div>
               </div>
             </div>
@@ -163,7 +163,7 @@ export const Nosotros: React.FC = () => {
                   </div>
                 </div>
                 <div className="image-section-card">
-                  <img src="/images/imagen6.jpg" alt="Árbol urbano" />
+                  <img src="/images/imagen6.webp" alt="Árbol urbano" />
                 </div>
               </div>
             </div>
@@ -187,7 +187,7 @@ export const Nosotros: React.FC = () => {
                   </div>
                 </div>
                 <div className="image-section-card">
-                  <img src="/images/imagen7.jpg" alt="Árbol urbano" />
+                  <img src="/images/imagen7.webp" alt="Árbol urbano" />
                 </div>
               </div>
             </div>
@@ -216,7 +216,7 @@ export const Nosotros: React.FC = () => {
                   </div>
                 </div>
                 <div className="image-section-card">
-                  <img src="/images/Imagen1.jpg" alt="Árbol urbano" />
+                  <img src="/images/Imagen1.webp" alt="Árbol urbano" />
                 </div>
               </div>
             </div>
@@ -255,7 +255,7 @@ export const Nosotros: React.FC = () => {
                 </div>
 
                 <div className="card-noticia">
-                  <img src="/images/noticia2.jpeg" alt="Noticia 2" />
+                  <img src="/images/noticia2.webp" alt="Noticia 2" />
                   <div className="contenido-noticia">
                     <h2>
                       Funcionarios municipales de Guanacaste se capacitan en

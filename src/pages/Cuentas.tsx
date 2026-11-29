@@ -33,11 +33,11 @@ export const Cuentas: React.FC = () => {
                       <h2 className="section-title">Cuentas y Formularios</h2>
                       <br />
                       <div>
-                        <h4>¿Cómo solicito mi cuenta de ArcGIS o KoboToolbox?</h4>
+                        <h4>¿Cómo solicito mi cuenta de ArcGIS Online y Survey123?</h4>
                         <br />
                         <p>
-                          En caso de no tener una cuenta, favor comunicarse con el
-                          tutor asignado.
+                          En caso de no tener una cuenta institucional de ArcGIS, favor comunicarse con el
+                          tutor asignado para habilitar tu acceso a Survey123 y los mapas del proyecto.
                         </p>
                       </div>
                     </div>
@@ -63,20 +63,18 @@ export const Cuentas: React.FC = () => {
                     </div>
 
                     <div className="toolbox-section mt-4">
-                      <h2 className="section-title">KoboToolbox</h2>
-
+                      <h2 className="section-title">ArcGIS Online</h2>
+                      <p className="text-muted small mb-2">
+                        Plataforma oficial de mapas, capas geoespaciales y tableros del TCU-102A.
+                      </p>
                       <div className="text-center my-3">
                         <a
-                          href="https://kf.arboricultura.utn.ac.cr/"
+                          href="https://www.arcgis.com/home/signin.html"
                           target="_blank"
                           rel="noopener noreferrer"
+                          className="btn btn-outline-primary"
                         >
-                          <img
-                            className="large-icon"
-                            src="/images/kobotoolbox-icon.png"
-                            alt="KoboToolbox icon"
-                            style={{ maxWidth: '120px', transition: 'transform 0.3s' }}
-                          />
+                          Ingresar a ArcGIS Online
                         </a>
                       </div>
                     </div>

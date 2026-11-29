@@ -1,13 +1,13 @@
-import React from 'react';
+﻿import React from 'react';
 import LeafEffect from '../components/LeafEffect';
 
 const videos = [
   {
     embedUrl: 'https://www.youtube.com/embed/B2HoKyUCcT0',
     watchUrl: 'https://www.youtube.com/watch?v=B2HoKyUCcT0',
-    title: 'Vinculación Kobotoolbox a QGIS',
+    title: 'Integración de Datos de Campo con QGIS y ArcGIS',
     description:
-      'Aprende a conectar Kobotoolbox con QGIS para gestionar datos geoespaciales de manera eficiente. Este tutorial te guía paso a paso en el proceso de integración.',
+      'Aprende a vincular datos geoespaciales de campo con QGIS y ArcGIS Online para gestionar capas del arbolado urbano de manera eficiente.',
   },
   {
     embedUrl: 'https://www.youtube.com/embed/udspImqFZXQ',
@@ -129,15 +129,15 @@ export const Tutoriales: React.FC = () => {
                 <div className="all-products">
                   <div className="product">
                     <div className="overlay overlay-casco"></div>
-                    <img src="/images/casco.png" alt="Casco de seguridad" className="imgs" />
+                    <img src="/images/casco.webp" alt="Casco de seguridad" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-lentes"></div>
-                    <img src="/images/gafas.png" alt="Lentes de protección" className="imgs" />
+                    <img src="/images/gafas.webp" alt="Lentes de protección" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-tapones"></div>
-                    <img src="/images/tapones.png" alt="Tapones auditivos" className="imgs" />
+                    <img src="/images/tapones.webp" alt="Tapones auditivos" className="imgs" />
                   </div>
                 </div>
               </div>
@@ -147,15 +147,15 @@ export const Tutoriales: React.FC = () => {
                 <div className="all-products">
                   <div className="product">
                     <div className="overlay overlay-guantes"></div>
-                    <img src="/images/guantes.png" alt="Guantes de protección" className="imgs" />
+                    <img src="/images/guantes.webp" alt="Guantes de protección" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-chaleco"></div>
-                    <img src="/images/chaleco.png" alt="Chaleco reflectivo" className="imgs" />
+                    <img src="/images/chaleco.webp" alt="Chaleco reflectivo" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-mangas"></div>
-                    <img src="/images/mangas.png" alt="Mangas de protección" className="imgs" />
+                    <img src="/images/mangas.webp" alt="Mangas de protección" className="imgs" />
                   </div>
                 </div>
               </div>
@@ -165,15 +165,15 @@ export const Tutoriales: React.FC = () => {
                 <div className="all-products">
                   <div className="product">
                     <div className="overlay overlay-botas"></div>
-                    <img src="/images/botas.png" alt="Botas de seguridad" className="imgs" />
+                    <img src="/images/botas.webp" alt="Botas de seguridad" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-mascarilla"></div>
-                    <img src="/images/mascarilla.png" alt="Mascarilla de protección" className="imgs" />
+                    <img src="/images/mascarilla.webp" alt="Mascarilla de protección" className="imgs" />
                   </div>
                   <div className="product">
                     <div className="overlay overlay-id"></div>
-                    <img src="/images/identidad.png" alt="Carné de identificación" className="imgs" />
+                    <img src="/images/identidad.webp" alt="Carné de identificación" className="imgs" />
                   </div>
                 </div>
               </div>

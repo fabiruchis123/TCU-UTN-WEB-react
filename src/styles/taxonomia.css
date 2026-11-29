@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    TAXONOMÍA VEGETAL Y GUÍA BOTÁNICA URBANA - TCU-102A UTN
    Paleta: Verde TCU (#47c73b / #2e7d32), Azul UTN (#234175), Fondos suaves (#f8fafc)
    ========================================================================== */
@@ -15,7 +15,7 @@
 /* Hero Section */
 .taxonomia-hero {
   background: linear-gradient(135deg, rgba(35, 65, 117, 0.95) 0%, rgba(46, 125, 50, 0.92) 100%),
-              url('/images/background.jpg') center/cover no-repeat;
+              url('/images/background.webp') center/cover no-repeat;
   color: #ffffff;
   padding: 50px 24px 40px;
   border-radius: 20px;

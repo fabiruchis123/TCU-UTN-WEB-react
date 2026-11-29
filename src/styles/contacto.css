@@ -1,4 +1,4 @@
-* {
+﻿* {
   padding: 0;
   margin: 0;
   text-decoration: none;
@@ -174,7 +174,7 @@ main:not(.app-main-content) {
   margin: 0 auto;
   position: relative;
   overflow: hidden;
-  background-image: url('/images/fondo-redes.png'); 
+  background-image: url('/images/fondo-redes.webp'); 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -368,7 +368,7 @@ main:not(.app-main-content) {
 
 .contact-form {
   position: relative;
-  background-image: url('/images/fondo-form.png'); 
+  background-image: url('/images/fondo-form.webp'); 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

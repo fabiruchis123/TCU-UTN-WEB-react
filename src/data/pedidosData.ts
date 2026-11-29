@@ -1,4 +1,4 @@
-// src/data/pedidosData.ts
+﻿// src/data/pedidosData.ts
 // TCU-102A: Gestión Integral del Árbol Urbano en mi Comunidad (UTN Sede Guanacaste)
 
 export type TipoSolicitud = 'adopcion' | 'inspeccion' | 'herramientas';
@@ -182,7 +182,7 @@ export const EQUIPOS_DISPONIBLES: EquipoHerramienta[] = [
     categoria: 'epp',
     descripcion: 'Protección dieléctrica Tipo I Clase E, con ajuste ratchet y suspensión de 4 puntos.',
     stockDisponible: 18,
-    imagen: '/images/casco.png',
+    imagen: '/images/casco.webp',
     iconoNombre: 'HardHat',
     especificaciones: 'Norma ANSI/ISEA Z89.1-2014. Color blanco y naranja de alta visibilidad.'
   },
@@ -192,7 +192,7 @@ export const EQUIPOS_DISPONIBLES: EquipoHerramienta[] = [
     categoria: 'epp',
     descripcion: 'Chaleco brigadista con cintas reflectivas 3M de 2 pulgadas, bolsillos para libreta y GPS.',
     stockDisponible: 24,
-    imagen: '/images/chaleco.png',
+    imagen: '/images/chaleco.webp',
     iconoNombre: 'ShieldCheck',
     especificaciones: 'Clase 2 ANSI/ISEA 107-2020. Logotipos bordados UTN y TCU-102A.'
   },
@@ -202,7 +202,7 @@ export const EQUIPOS_DISPONIBLES: EquipoHerramienta[] = [
     categoria: 'epp',
     descripcion: 'Protección ocular contra esquirlas, ramas y radiación UV directa durante inspecciones.',
     stockDisponible: 22,
-    imagen: '/images/gafas.png',
+    imagen: '/images/gafas.webp',
     iconoNombre: 'Glasses',
     especificaciones: 'ANSI Z87.1 con recubrimiento anti-empañante.'
   },
@@ -212,7 +212,7 @@ export const EQUIPOS_DISPONIBLES: EquipoHerramienta[] = [
     categoria: 'epp',
     descripcion: 'Guantes mixtos de flor de cuero y palma sintética para manipulación de muestras y podas.',
     stockDisponible: 16,
-    imagen: '/images/guantes.png',
+    imagen: '/images/guantes.webp',
     iconoNombre: 'HandMetal',
     especificaciones: 'Resistencia a abrasión y punzonamiento Nivel 3.'
   },
@@ -222,7 +222,7 @@ export const EQUIPOS_DISPONIBLES: EquipoHerramienta[] = [
     categoria: 'epp',
     descripcion: 'Calzado reforzado con suela antideslizante para terrenos irregulares y rondas de inspección.',
     stockDisponible: 12,
-    imagen: '/images/botas.png',
+    imagen: '/images/botas.webp',
     iconoNombre: 'Footprints',
     especificaciones: 'Cuero hidrófugo con puntera de policarbonato.'
   },
@@ -280,7 +280,7 @@ export const SOLICITUDES_INICIALES: Solicitud[] = [
       nivelUrgencia: 'critico',
       tipoRiesgo: ['Riesgo inminente de caída de rama', 'Contacto con tendido eléctrico', 'Riesgo peatonal sobre acera escolar'],
       descripcionArbol: 'Ficus sp. de unos 14 metros de altura con cavidad basal visible.',
-      fotoEvidenciaUrl: '/images/arb1.jpeg'
+      fotoEvidenciaUrl: '/images/arb1.webp'
     },
     estado: 'evaluacion',
     historialEstados: [

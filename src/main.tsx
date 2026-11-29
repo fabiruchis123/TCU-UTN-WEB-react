@@ -2,9 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 
-// Bootstrap styles
+// Bootstrap CSS (React handles all interactive states; no bootstrap.bundle.min.js needed)
 import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 // Global Styles from TCU UTN
 import './styles/principal.css';
@@ -14,6 +13,7 @@ import './styles/contacto.css';
 import './styles/cuentas.css';
 import './styles/nosotros.css';
 import './styles/informe.css';
+import './styles/redesign.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

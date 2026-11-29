@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import LeafEffect from '../components/LeafEffect';
 
@@ -57,7 +57,7 @@ const modals: Record<string, ModalData> = {
     id: 'modalSalud',
     title: 'Salud Ocupacional',
     subtitle: 'Seguridad en cada acción',
-    image: '/images/grupal.png',
+    image: '/images/grupal.webp',
     icon: '🦺',
     introHeading: '🦺 Tu rol es clave',
     introText:
@@ -75,7 +75,7 @@ const modals: Record<string, ModalData> = {
     id: 'modalEnergetica',
     title: 'Ingeniería Energética',
     subtitle: 'Innovación desde el campo',
-    image: '/images/nosotros1.jpg',
+    image: '/images/nosotros1.webp',
     icon: '⚡',
     introHeading: '⚡ Acción + innovación',
     introText:
@@ -93,7 +93,7 @@ const modals: Record<string, ModalData> = {
     id: 'modalAgronomia',
     title: 'Ingeniería Agronómica',
     subtitle: 'Conocimiento que da vida',
-    image: '/images/imagen5.jpg',
+    image: '/images/imagen5.webp',
     icon: '🌳',
     introHeading: '🌳 Eres el experto natural',
     introText:

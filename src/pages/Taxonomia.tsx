@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import {
   Search,
   X,
@@ -138,7 +138,7 @@ export const Taxonomia: React.FC = () => {
 
   // Helper para fallback de imágenes
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    e.currentTarget.src = '/images/arb1.jpeg';
+    e.currentTarget.src = '/images/arb1.webp';
   };
 
   return (

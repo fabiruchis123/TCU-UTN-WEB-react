@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useCallback } from 'react';
 import {
   Map as MapIcon,
   Layers,
@@ -68,8 +68,9 @@ export default function Cartografia() {
   const [downloadNotification, setDownloadNotification] = useState<string | null>(null);
   // Estado de copiado
   const [copiedGeoJson, setCopiedGeoJson] = useState<boolean>(false);
-  // Coordenadas del cursor simuladas en el mapa
-  const [cursorCoords, setCursorCoords] = useState<{ x: number; y: number }>({ x: 342650, y: 1176210 });
+  // Coordenadas del cursor actualizadas por ref + rAF para cero re-renders
+  const crtmCoordsRef = useRef<HTMLSpanElement | null>(null);
+  const mapRafRef = useRef<number | null>(null);
   // Modal de Survey123 y censo en campo
   const [isSurveyModalOpen, setIsSurveyModalOpen] = useState<boolean>(false);
   const [activeSurveyFormId, setActiveSurveyFormId] = useState<string>('datos-generales');
@@ -107,16 +108,24 @@ export default function Cartografia() {
   const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.25, 0.8));
   const handleResetZoom = () => setZoomLevel(1);
 
-  // Manejo de movimiento de cursor en el mapa SVG para coordenadas interactivas
-  const handleMouseMoveMap = (e: React.MouseEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const relX = (e.clientX - rect.left) / rect.width;
-    const relY = (e.clientY - rect.top) / rect.height;
-    // Cálculo en coordenadas proyectadas oficiales CRTM05
-    const crtmX = Math.round(currentCanton.crtm05.x + (relX - 0.5) * 1200);
-    const crtmY = Math.round(currentCanton.crtm05.y - (relY - 0.5) * 1200);
-    setCursorCoords({ x: crtmX, y: crtmY });
-  };
+  // Manejo de movimiento de cursor en el mapa SVG sin re-renderizar el componente
+  const handleMouseMoveMap = useCallback((e: React.MouseEvent<SVGSVGElement>) => {
+    const svg = e.currentTarget;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (mapRafRef.current) return;
+    mapRafRef.current = requestAnimationFrame(() => {
+      mapRafRef.current = null;
+      if (!crtmCoordsRef.current) return;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const relX = (clientX - rect.left) / rect.width;
+      const relY = (clientY - rect.top) / rect.height;
+      const crtmX = Math.round(currentCanton.crtm05.x + (relX - 0.5) * 1200);
+      const crtmY = Math.round(currentCanton.crtm05.y - (relY - 0.5) * 1200);
+      crtmCoordsRef.current.textContent = `CRTM05: X=${crtmX} m • Y=${crtmY} m (EPSG: 5367)`;
+    });
+  }, [currentCanton.crtm05.x, currentCanton.crtm05.y]);
 
   // Función para determinar el color del árbol según el modo activo
   const getTreeColor = (tree: CantonZone['sampleTrees'][0]) => {
@@ -704,10 +713,9 @@ export default function Cartografia() {
                         cy={tY}
                         r={radiusPixels}
                         fill={treeColor}
-                        fillOpacity={isSelected || isHovered ? 0.9 : 0.75}
+                        fillOpacity={isSelected || isHovered ? 0.92 : 0.78}
                         stroke={isSelected ? '#ffffff' : '#0f172a'}
-                        strokeWidth={isSelected ? 2.5 : 1}
-                        filter="url(#canopy-shadow)"
+                        strokeWidth={isSelected ? 2.5 : 1.25}
                       />
 
                       {/* Núcleo / Fuste del árbol */}
@@ -772,8 +780,8 @@ export default function Cartografia() {
             <div className="map-status-bar">
               <div>
                 <Crosshair size={12} style={{ display: 'inline', marginRight: '6px' }} />
-                <span>
-                  CRTM05: X={cursorCoords.x} m • Y={cursorCoords.y} m (EPSG: 5367)
+                <span ref={crtmCoordsRef}>
+                  CRTM05: X={currentCanton.crtm05.x} m • Y={currentCanton.crtm05.y} m (EPSG: 5367)
                 </span>
               </div>
               <div>

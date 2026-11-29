@@ -1,39 +1,26 @@
-import React from 'react';
-import { ExternalLink, Globe } from 'lucide-react';
+import React, { useState } from 'react';
+import { ExternalLink, Globe, Loader2 } from 'lucide-react';
 
 export const ARCGIS_WEBMAP_URL =
   'https://utna.maps.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=8459dd399d2b4b69a57f62551d0de1b1&theme=light&basemaps=true&center=-85.08777675913116,10.43127933900346&scale=9027.977411';
 
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      'arcgis-embedded-map': React.DetailedHTMLProps<
-        React.HTMLAttributes<HTMLElement>,
-        HTMLElement
-      > & {
-        'item-id'?: string;
-        theme?: 'light' | 'dark';
-        'basemap-gallery-enabled'?: boolean | string;
-        'time-bar-enabled'?: boolean | string;
-        center?: string;
-        scale?: string;
-        'portal-url'?: string;
-      };
-    }
-  }
-}
-
 interface ArcGISMapViewerProps {
+  title?: string;
   height?: string;
   theme?: 'light' | 'dark';
   showExternalButton?: boolean;
 }
 
 export const ArcGISMapViewer: React.FC<ArcGISMapViewerProps> = ({
+  title = 'Visor Geoespacial ArcGIS Online · UTN Guanacaste',
   height = '100%',
   theme = 'light',
   showExternalButton = true,
 }) => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const mapUrl = `https://utna.maps.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=8459dd399d2b4b69a57f62551d0de1b1&theme=${theme}&basemaps=true&center=-85.08777675913116,10.43127933900346&scale=9027.977411`;
+
   return (
     <div
       style={{
@@ -46,9 +33,40 @@ export const ArcGISMapViewer: React.FC<ArcGISMapViewerProps> = ({
         flex: 1,
       }}
     >
+      {isLoading && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            backgroundColor: theme === 'dark' ? '#0b1329' : '#f8fafc',
+            color: theme === 'dark' ? '#e2e8f0' : '#1e293b',
+            zIndex: 5,
+          }}
+        >
+          <Loader2 size={32} color="#47c73b" className="arcgis-spin" />
+          <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>
+            Cargando mapa interactivo de ArcGIS Online (UTN)...
+          </span>
+          <style>{`
+            @keyframes arcgisSpin {
+              from { transform: rotate(0deg); }
+              to { transform: rotate(360deg); }
+            }
+            .arcgis-spin {
+              animation: arcgisSpin 1s linear infinite;
+            }
+          `}</style>
+        </div>
+      )}
+
       {showExternalButton && (
         <a
-          href={ARCGIS_WEBMAP_URL}
+          href={mapUrl}
           target="_blank"
           rel="noopener noreferrer"
           title="Abrir mapa completo en ArcGIS Online"
@@ -78,20 +96,20 @@ export const ArcGISMapViewer: React.FC<ArcGISMapViewerProps> = ({
         </a>
       )}
 
-      <arcgis-embedded-map
+      <iframe
+        src={mapUrl}
+        title={title}
         style={{
+          width: '100%',
           height: '100%',
           minHeight: '600px',
-          width: '100%',
+          border: 0,
           display: 'block',
         }}
-        item-id="8459dd399d2b4b69a57f62551d0de1b1"
-        theme={theme}
-        basemap-gallery-enabled=""
-        time-bar-enabled=""
-        center="-85.08777675913116,10.43127933900346"
-        scale="9027.977411"
-        portal-url="https://utna.maps.arcgis.com"
+        allowFullScreen
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        onLoad={() => setIsLoading(false)}
       />
     </div>
   );
